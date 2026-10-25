@@ -11,8 +11,6 @@ jobs:
       fail-fast: false
       matrix:
         python-version:
-        - '3.8'
-        - '3.9'
         - '3.10'
         - '3.11'
         - '3.12'
@@ -26,6 +24,10 @@ jobs:
           os: ubuntu-22.04
           container: python:3.6-slim
         - python-version: '3.7'
+          os: ubuntu-22.04
+        - python-version: '3.8'
+          os: ubuntu-22.04
+        - python-version: '3.9'
           os: ubuntu-22.04
     runs-on: ${{ matrix.os }}
     # Some versions of Python are not longer supported by GitHub Actions.
