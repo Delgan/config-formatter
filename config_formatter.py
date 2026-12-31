@@ -29,11 +29,13 @@ class ConfigFormatter:
 
         These settings are those used by default in the "ConfigParser" from the standard library.
         """
-        string = string.strip()
+        # The first option's indentation determines which lines continue its value.
+        string = string.rstrip()
         if not string:
             return "\n"
         base_config, has_dummy_top_section = self._load_config(string)
-        return self._format_config(base_config, has_dummy_top_section=has_dummy_top_section)
+        formatted = self._format_config(base_config, has_dummy_top_section=has_dummy_top_section)
+        return formatted.lstrip("\n")
 
     def _load_config(self, string: str) -> Tuple[configupdater.parser.Document, bool]:
         """Load the given string as a configuration document.

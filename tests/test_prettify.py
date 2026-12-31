@@ -606,6 +606,17 @@ def test_properties_without_section():
     compare_formatting(config, expected, verify_parsing=False)
 
 
+def test_indented_properties_without_section():
+    config = "  host = example\n  port: 1234\n"
+    assert ConfigFormatter().prettify(config) == "host = example\nport = 1234\n"
+
+
+def test_indented_property_with_continuation_before_section():
+    config = "\n \n\tkey: first\n\t\tsecond\n\t[section]\n\tvalue=3\n"
+    expected = "key = first\n      second\n[section]\nvalue = 3\n"
+    assert ConfigFormatter().prettify(config) == expected
+
+
 def test_property_before_any_section():
     config = """\
 
